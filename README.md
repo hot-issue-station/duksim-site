@@ -1,7 +1,7 @@
 # duksim.com — 코딩 1차 버전 (로컬 작업본)
 
 > 상태: **로컬 코드만 만든 1차 버전.** 배포·외부 공개·결제·가입·삭제 안 함.
-> 실제 제휴 링크 없음(전부 placeholder). 공개 전 대표 확인 필요.
+> /deals 실제 링크 반영(네이버 10·쿠팡 6). 공개 사진 URL이 없어 기본 카드 표시. 그 외 방은 placeholder.
 
 ## 확정 명세 반영
 
@@ -115,3 +115,26 @@ grep -l "이 포스팅은 쿠팡 파트너스 활동의 일환으로" index.html
 - 목록 10개씩 더보기, 단위 가격 비교표(`unitPrice` 있는 항목만)
 - 관리자: `/admin/`(noindex) 또는 `/deals/?admin=1`에서만 대가성 문구 포함 스레드/인스타 글 1클릭 복사 버튼 표시
 - 보존: 최상단 6대 대가성 문구 HTML 정적 고정, `/data/deals.json` 분리, `/go/*` 영문 슬러그 유지. 실제 링크·사진은 placeholder
+
+## 실제 데이터 교체 준비 (2026-12-22 확인·보완, 로컬만·푸시 전 확인 대기)
+- 카드가 받는 필드 별칭: 사진 `imageUrl|image|thumbnail|thumb`, 링크 `goSlug|go|url|link`(슬러그·`/go/슬러그`·https 전체 주소), 가격 `price|priceText|salePrice`(숫자면 `12,900원` 형식, 문자열 그대로) + 선택 `originalPrice`·`priceNote`
+- 사진은 16/10(TOP1은 큰 칸) `object-fit:cover`로 고정, 주소가 깨지면 이모지 placeholder로 자동 복귀해 카드 높이가 안 무너짐. 긴 제목·긴 버튼 문구도 줄바꿈으로 흡수, 버튼은 카드 맨 아래 정렬
+- `example-` 슬러그/링크 없음만 placeholder 차단. 실제 `go`가 들어오면 `placeholder:true`가 남아 있어도 버튼 활성화(`rel="sponsored nofollow noopener"`, 새 탭)
+- 가격 표기는 /deals 실제 데이터에서만. 가격 넣을 때 `checkedAt`(가격 확인일) 함께 넣을 것
+- 교체 도구: `tools/apply_deals.py` — 양식은 `tools/deals-incoming.example.json`
+  ```bash
+  python3 tools/apply_deals.py --check                 # 현재 상태 점검
+  python3 tools/apply_deals.py incoming.json --dry-run # 미리보기(파일 안 바꿈)
+  python3 tools/apply_deals.py incoming.json           # 병합 적용(id/postNo 같으면 갱신)
+  python3 tools/apply_deals.py incoming.json --replace-all
+  ```
+  - `go`가 https 전체 주소면 목적지는 `_redirects`의 관리 블록(`# BEGIN deals-real`~`# END deals-real`, `/go/*` fallback보다 앞)에 넣고 JSON에는 `goSlug`만 남김. 슬러그 없으면 `deals-<platform>-<postNo>` 자동 생성
+  - 중복 id/postNo/goSlug, 없는 platform, 음수 가격, 잘못된 날짜/사진 주소는 오류로 막고 아무 파일도 안 씀
+- 시험 완료(복사본): 실제형 데이터 2건(이미지·링크·가격·긴 제목·깨진 사진) 적용→렌더링 9항목 PASS, 오류 데이터 거부 확인. 실제 작업본 데이터는 아직 placeholder 14개 그대로
+- 뮤부장 데이터 오면: 위 스크립트 적용 → 로컬 서버 `/deals/` 확인 → 대표 확인 → duksim-site main 푸시
+
+## /deals 실제 링크 반영 (2026-12-22)
+- 네이버 10개: 노션 「[뮤즈] 네이버 쇼핑 특가 (12-21)」 표의 상품명·가격(확인일 2026-12-21)·naver.me 링크, `/go/naver-01`~`naver-10`
+- 인포크 쿠팡 6개: 노션 「[뮤부장] deals.json 교체용 합본 (12-22)」 링크, `/go/coupang-01`~`coupang-06`. 상품명·가격은 확인 못 해 적지 않음
+- 토스 등 확인 못 한 항목은 제외. 공개 썸네일 URL이 없어 깨진 이미지 대신 이모지+플랫폼 이름 기본 카드 표시
+- 목적지 주소는 `_redirects`의 deals-real 관리 블록에만 두고 deals.json에는 goSlug만 남김

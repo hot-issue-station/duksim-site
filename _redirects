@@ -1,8 +1,7 @@
-# duksim.com — /go/* 리다이렉트 (Netlify 형식, 1차 버전 예시)
+# duksim.com — /go/* 리다이렉트 (Cloudflare Pages 형식)
 # 규칙:
-#  - 실제 제휴 링크는 아직 넣지 않는다. 아래는 전부 placeholder다.
-#  - 실제 링크 연결 시: slug는 data/*.json의 goSlug와 1:1로 맞추고,
-#    목적지 URL을 실제 제휴 링크로 교체한 뒤 대표 확인을 받고 공개한다.
+#  - deals 실제 링크는 아래 deals-real 관리 블록에 있다 (네이버 10·쿠팡 6, 2026-12-22).
+#  - slug는 data/*.json의 goSlug와 1:1로 맞춘다. deals 교체는 tools/apply_deals.py 사용.
 #  - 형식 예시(주석): /go/<slug>  https://<실제-제휴-링크>  302
 #  - 방송사 로고 영상 관련 항목에는 쿠팡 링크를 연결하지 않는다.
 
@@ -21,4 +20,23 @@
 /go/example-models-seoa-01    /go/  302
 
 # 정의되지 않은 /go/* 는 안내 페이지로
+# BEGIN deals-real (apply_deals.py 관리)
+/go/coupang-01  https://link.coupang.com/a/iYYWe4f4bk  302
+/go/coupang-02  https://link.coupang.com/a/iZde03Fve8  302
+/go/coupang-03  https://link.coupang.com/a/iOrSP2b6MS  302
+/go/coupang-04  https://link.coupang.com/a/iOrRvyzRmu  302
+/go/coupang-05  https://link.coupang.com/a/iOrRyv64Q0  302
+/go/coupang-06  https://link.coupang.com/a/iOrRBLuuT6  302
+/go/naver-01  https://naver.me/5xgvdW15  302
+/go/naver-02  https://naver.me/xHEvYXyW  302
+/go/naver-03  https://naver.me/Fns7pzTR  302
+/go/naver-04  https://naver.me/GT4BQsgQ  302
+/go/naver-05  https://naver.me/FlBjOIBa  302
+/go/naver-06  https://naver.me/x2YrzsqM  302
+/go/naver-07  https://naver.me/x3cMDdxO  302
+/go/naver-08  https://naver.me/F930OAFe  302
+/go/naver-09  https://naver.me/GhwGykJJ  302
+/go/naver-10  https://naver.me/GsB1Cfnw  302
+# END deals-real
+
 /go/*                         /go/  302
