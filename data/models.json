@@ -1,5 +1,57 @@
 {
-  "aiNotice": "이 방의 하린·유나·서아는 모두 AI로 생성된 가상 인물입니다. 실제 사람이 아니며, 소개하는 상품에 대한 전문가 의견이 아닙니다.",
+  "room": "models",
+  "updatedAt": "2026-12-22",
+  "note": "AI 가상 크리에이터 방. 전원 AI로 생성된 가상 인물. 프로필 사진 /images/models/harin.jpg·yuna.jpg·seoa.jpg 연결. 실제 제휴 링크 없음(placeholder). 가격·할인율·과장 효능·의학적 표현·가상 전문가 추천 금지. /deals 수준 구조(플랫폼·postNo·reason·badge·createdAt·popularity·isTop1·image·go) 준비 완료. 지금 항목은 placeholder 예시이며 실제 데이터가 오면 tools/apply_deals.py --room models 로 교체.",
+  "platforms": [
+    {
+      "id": "coupang",
+      "label": "쿠팡",
+      "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "toss",
+      "label": "토스",
+      "disclosure": "토스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "disclosure": "네이버 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "oliveyoung",
+      "label": "올리브영",
+      "disclosure": "올리브영 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "gmarket",
+      "label": "G마켓",
+      "disclosure": "G마켓 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "kakao-gift",
+      "label": "카카오 선물하기",
+      "disclosure": "카카오 선물하기 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "linkprice",
+      "label": "링크프라이스",
+      "disclosure": "링크프라이스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    },
+    {
+      "id": "musinsa",
+      "label": "무신사",
+      "disclosure": "무신사 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    }
+  ],
   "items": [
     {
       "ctaLabel": "소개 보기",
@@ -11,7 +63,15 @@
       "tag": "하린 · 생활",
       "thumbTone": "mint",
       "title": "예시: 하린이 소개하는 생활 아이템",
-      "image": "/images/models/harin.jpg"
+      "image": "/images/models/harin.jpg",
+      "postNo": 401,
+      "platform": "coupang",
+      "platformLabel": "쿠팡",
+      "reason": "하린이 생활 장면 중심으로 소개하는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 90,
+      "isTop1": true,
+      "badge": "인기"
     },
     {
       "ctaLabel": "소개 보기",
@@ -23,7 +83,14 @@
       "tag": "유나 · 패션",
       "thumbTone": "sun",
       "title": "예시: 유나가 소개하는 패션 아이템",
-      "image": "/images/models/yuna.jpg"
+      "image": "/images/models/yuna.jpg",
+      "postNo": 402,
+      "platform": "gmarket",
+      "platformLabel": "G마켓",
+      "reason": "유나가 코디 상황과 함께 소개하는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 80,
+      "isTop1": false
     },
     {
       "ctaLabel": "소개 보기",
@@ -35,7 +102,14 @@
       "tag": "서아 · 뷰티",
       "thumbTone": "",
       "title": "예시: 서아가 소개하는 뷰티 아이템",
-      "image": "/images/models/seoa.jpg"
+      "image": "/images/models/seoa.jpg",
+      "postNo": 403,
+      "platform": "oliveyoung",
+      "platformLabel": "올리브영",
+      "reason": "서아가 사용감 위주로 소개하는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 70,
+      "isTop1": false
     }
   ],
   "models": [
@@ -64,7 +138,5 @@
       "image": "/images/models/seoa.jpg"
     }
   ],
-  "note": "AI 가상 크리에이터 방. 전원 AI로 생성된 가상 인물. 프로필 사진 /images/models/harin.jpg·yuna.jpg·seoa.jpg 연결. 실제 제휴 링크 없음(placeholder). 가격·할인율·과장 효능·의학적 표현·가상 전문가 추천 금지.",
-  "room": "models",
-  "updatedAt": "2026-12-22"
+  "aiNotice": "이 방의 하린·유나·서아는 모두 AI로 생성된 가상 인물입니다. 실제 사람이 아니며, 소개하는 상품에 대한 전문가 의견이 아닙니다."
 }

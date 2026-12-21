@@ -46,8 +46,8 @@
   function thumb(item,cls){
     var src=imageSrc(item);
     var tone=item.thumbTone?" "+esc(item.thumbTone):"";
-    var fallback='<span class="thumb-emoji">'+esc(item.emoji||"🛍️")+'</span>'+(item.platformLabel?'<span class="thumb-label">'+esc(item.platformLabel)+"</span>":"");
-    if(src) return '<div class="'+cls+tone+'"><img data-thumb src="'+esc(src)+'" alt="'+esc(item.title||"")+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="'+esc(item.emoji||"🛍️")+'" data-fallback-label="'+esc(item.platformLabel||"")+'"></div>';
+    var fallback='<span class="thumb-emoji">'+esc(item.emoji||"🛍️")+'</span>'+((item.platformLabel||item.tag)?'<span class="thumb-label">'+esc(item.platformLabel||item.tag)+"</span>":"");
+    if(src) return '<div class="'+cls+tone+'"><img data-thumb src="'+esc(src)+'" alt="'+esc(item.title||"")+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="'+esc(item.emoji||"🛍️")+'" data-fallback-label="'+esc(item.platformLabel||item.tag||"")+'"></div>';
     return '<div class="'+cls+tone+' thumb-default" aria-hidden="true">'+fallback+"</div>";
   }
   // 사진 주소가 깨져도 카드 높이가 무너지지 않게 이모지로 복귀

@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "postNo": 401,
+      "platform": "coupang",
+      "title": "실제 소개 상품명",
+      "description": "사용 장면 중심 소개",
+      "reason": "고른 이유 1줄",
+      "badge": "인기",
+      "tag": "하린 · 생활",
+      "image": "/images/models/harin.jpg",
+      "go": "https://실제-제휴-링크",
+      "ctaLabel": "소개 보기",
+      "checkedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "popularity": 90,
+      "isTop1": true
+    }
+  ],
+  "note": "뮤부장 models 양식 예시. placeholder라 그대로 적용 금지. AI 가상 인물 고지 유지, 가격·할인율·과장 효능·가상 전문가 추천 금지."
+}

@@ -1,1 +1,112 @@
-{"items":[{"ctaLabel":"아이템 보기","description":"어떤 장면에서 보인 아이템인지 출처와 함께 적는 자리예요. 확인 안 된 정보는 넣지 않아요.","emoji":"🎀","goSlug":"example-kpop-01","id":"kpop-sample-01","placeholder":true,"tag":"착용템","thumbTone":"","title":"예시: 무대·일상 착용템 모아보기"},{"ctaLabel":"준비물 보기","description":"공연 전에 챙기면 좋은 것들을 상황별로 정리하는 자리예요.","emoji":"✨","goSlug":"example-kpop-02","id":"kpop-sample-02","placeholder":true,"tag":"응원템","thumbTone":"sun","title":"예시: 콘서트·팬미팅 준비물"},{"ctaLabel":"소식 보기","description":"발매 일정처럼 날짜가 있는 정보는 공식 공지를 확인한 뒤에만 적어요.","emoji":"💿","goSlug":"example-kpop-03","id":"kpop-sample-03","placeholder":true,"tag":"소식","thumbTone":"mint","title":"예시: 새 앨범·굿즈 소식 정리"}],"note":"1차 버전 예시 데이터. 실제 제휴 링크 없음(placeholder). 멤버 사진·화보 이미지 사용 금지, 가격·할인율 표기 금지.","room":"kpop","updatedAt":"2026-12-22"}
+{
+  "room": "kpop",
+  "updatedAt": "2026-12-22",
+  "note": "1차 버전 예시 데이터. 실제 제휴 링크 없음(placeholder). 멤버 사진·화보 이미지 사용 금지, 가격·할인율 표기 금지. /deals 수준 구조(플랫폼·postNo·reason·badge·createdAt·popularity·isTop1·image·go) 준비 완료. 지금 항목은 placeholder 예시이며 실제 데이터가 오면 tools/apply_deals.py --room kpop 로 교체.",
+  "platforms": [
+    {
+      "id": "coupang",
+      "label": "쿠팡",
+      "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "toss",
+      "label": "토스",
+      "disclosure": "토스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "disclosure": "네이버 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "oliveyoung",
+      "label": "올리브영",
+      "disclosure": "올리브영 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "gmarket",
+      "label": "G마켓",
+      "disclosure": "G마켓 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "kakao-gift",
+      "label": "카카오 선물하기",
+      "disclosure": "카카오 선물하기 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "linkprice",
+      "label": "링크프라이스",
+      "disclosure": "링크프라이스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    },
+    {
+      "id": "musinsa",
+      "label": "무신사",
+      "disclosure": "무신사 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    }
+  ],
+  "items": [
+    {
+      "ctaLabel": "아이템 보기",
+      "description": "어떤 장면에서 보인 아이템인지 출처와 함께 적는 자리예요. 확인 안 된 정보는 넣지 않아요.",
+      "emoji": "🎀",
+      "goSlug": "example-kpop-01",
+      "id": "kpop-sample-01",
+      "placeholder": true,
+      "tag": "착용템",
+      "thumbTone": "",
+      "title": "예시: 무대·일상 착용템 모아보기",
+      "postNo": 201,
+      "platform": "coupang",
+      "platformLabel": "쿠팡",
+      "reason": "착용템 정보를 출처와 함께 모으는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 90,
+      "isTop1": true,
+      "badge": "인기"
+    },
+    {
+      "ctaLabel": "준비물 보기",
+      "description": "공연 전에 챙기면 좋은 것들을 상황별로 정리하는 자리예요.",
+      "emoji": "✨",
+      "goSlug": "example-kpop-02",
+      "id": "kpop-sample-02",
+      "placeholder": true,
+      "tag": "응원템",
+      "thumbTone": "sun",
+      "title": "예시: 콘서트·팬미팅 준비물",
+      "postNo": 202,
+      "platform": "naver",
+      "platformLabel": "네이버",
+      "reason": "공연 전 준비물을 상황별로 고르는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 80,
+      "isTop1": false
+    },
+    {
+      "ctaLabel": "소식 보기",
+      "description": "발매 일정처럼 날짜가 있는 정보는 공식 공지를 확인한 뒤에만 적어요.",
+      "emoji": "💿",
+      "goSlug": "example-kpop-03",
+      "id": "kpop-sample-03",
+      "placeholder": true,
+      "tag": "소식",
+      "thumbTone": "mint",
+      "title": "예시: 새 앨범·굿즈 소식 정리",
+      "postNo": 203,
+      "platform": "kakao-gift",
+      "platformLabel": "카카오 선물하기",
+      "reason": "공식 공지를 확인한 소식만 적는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 70,
+      "isTop1": false
+    }
+  ]
+}

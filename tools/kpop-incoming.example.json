@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "postNo": 201,
+      "platform": "coupang",
+      "title": "실제 상품명",
+      "description": "짧은 소개 한 줄",
+      "reason": "고른 이유 1줄",
+      "badge": "인기",
+      "tag": "착용템",
+      "image": "/images/kpop/201.jpg",
+      "go": "https://실제-제휴-링크",
+      "ctaLabel": "보러 가기",
+      "checkedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "popularity": 90,
+      "isTop1": true
+    }
+  ],
+  "note": "뮤부장 kpop 양식 예시. placeholder라 그대로 적용 금지. 멤버 사진·화보 금지, 방송사 로고 항목 쿠팡 링크 금지."
+}

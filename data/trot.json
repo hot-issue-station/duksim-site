@@ -1,1 +1,112 @@
-{"items":[{"ctaLabel":"아이템 보기","description":"어떤 무대에서 보인 아이템인지 적는 자리예요. 방송 화면 캡처는 쓰지 않아요.","emoji":"🎤","goSlug":"example-trot-01","id":"trot-sample-01","placeholder":true,"tag":"무대템","thumbTone":"sun","title":"예시: 무대에서 본 아이템 모아보기"},{"ctaLabel":"준비물 보기","description":"공연장 가기 전에 챙길 것들을 정리하는 자리예요.","emoji":"💛","goSlug":"example-trot-02","id":"trot-sample-02","placeholder":true,"tag":"응원템","thumbTone":"","title":"예시: 공연 응원 준비물"},{"ctaLabel":"일정 보기","description":"방송 시간과 공연 일정은 공식 안내를 확인한 뒤에만 적어요. 확인 못 한 일정은 비워 둬요.","emoji":"📺","goSlug":"example-trot-03","id":"trot-sample-03","placeholder":true,"tag":"소식","thumbTone":"mint","title":"예시: 방송·공연 일정 정리"}],"note":"1차 버전 예시 데이터. 실제 제휴 링크 없음(placeholder). 방송사 로고 장면·이미지 사용 금지, 가격·할인율 표기 금지.","room":"trot","updatedAt":"2026-12-22"}
+{
+  "room": "trot",
+  "updatedAt": "2026-12-22",
+  "note": "1차 버전 예시 데이터. 실제 제휴 링크 없음(placeholder). 방송사 로고 장면·이미지 사용 금지, 가격·할인율 표기 금지. /deals 수준 구조(플랫폼·postNo·reason·badge·createdAt·popularity·isTop1·image·go) 준비 완료. 지금 항목은 placeholder 예시이며 실제 데이터가 오면 tools/apply_deals.py --room trot 로 교체.",
+  "platforms": [
+    {
+      "id": "coupang",
+      "label": "쿠팡",
+      "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "toss",
+      "label": "토스",
+      "disclosure": "토스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "disclosure": "네이버 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "oliveyoung",
+      "label": "올리브영",
+      "disclosure": "올리브영 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "gmarket",
+      "label": "G마켓",
+      "disclosure": "G마켓 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "kakao-gift",
+      "label": "카카오 선물하기",
+      "disclosure": "카카오 선물하기 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "active"
+    },
+    {
+      "id": "linkprice",
+      "label": "링크프라이스",
+      "disclosure": "링크프라이스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    },
+    {
+      "id": "musinsa",
+      "label": "무신사",
+      "disclosure": "무신사 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.",
+      "status": "planned"
+    }
+  ],
+  "items": [
+    {
+      "ctaLabel": "아이템 보기",
+      "description": "어떤 무대에서 보인 아이템인지 적는 자리예요. 방송 화면 캡처는 쓰지 않아요.",
+      "emoji": "🎤",
+      "goSlug": "example-trot-01",
+      "id": "trot-sample-01",
+      "placeholder": true,
+      "tag": "무대템",
+      "thumbTone": "sun",
+      "title": "예시: 무대에서 본 아이템 모아보기",
+      "postNo": 301,
+      "platform": "naver",
+      "platformLabel": "네이버",
+      "reason": "무대에서 본 아이템을 출처와 함께 모으는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 90,
+      "isTop1": true,
+      "badge": "인기"
+    },
+    {
+      "ctaLabel": "준비물 보기",
+      "description": "공연장 가기 전에 챙길 것들을 정리하는 자리예요.",
+      "emoji": "💛",
+      "goSlug": "example-trot-02",
+      "id": "trot-sample-02",
+      "placeholder": true,
+      "tag": "응원템",
+      "thumbTone": "",
+      "title": "예시: 공연 응원 준비물",
+      "postNo": 302,
+      "platform": "toss",
+      "platformLabel": "토스",
+      "reason": "공연 응원 준비물을 미리 챙기는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 80,
+      "isTop1": false
+    },
+    {
+      "ctaLabel": "일정 보기",
+      "description": "방송 시간과 공연 일정은 공식 안내를 확인한 뒤에만 적어요. 확인 못 한 일정은 비워 둬요.",
+      "emoji": "📺",
+      "goSlug": "example-trot-03",
+      "id": "trot-sample-03",
+      "placeholder": true,
+      "tag": "소식",
+      "thumbTone": "mint",
+      "title": "예시: 방송·공연 일정 정리",
+      "postNo": 303,
+      "platform": "toss",
+      "platformLabel": "토스",
+      "reason": "공식 안내를 확인한 일정만 적는 자리예요.",
+      "createdAt": "2026-12-22",
+      "popularity": 70,
+      "isTop1": false
+    }
+  ]
+}

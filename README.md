@@ -138,3 +138,20 @@ grep -l "이 포스팅은 쿠팡 파트너스 활동의 일환으로" index.html
 - 인포크 쿠팡 6개: 노션 「[뮤부장] deals.json 교체용 합본 (12-22)」 링크, `/go/coupang-01`~`coupang-06`. 상품명·가격은 확인 못 해 적지 않음
 - 토스 등 확인 못 한 항목은 제외. 공개 썸네일 URL이 없어 깨진 이미지 대신 이모지+플랫폼 이름 기본 카드 표시
 - 목적지 주소는 `_redirects`의 deals-real 관리 블록에만 두고 deals.json에는 goSlug만 남김
+
+## /kpop · /trot · /models /deals 수준 맞춤 (2026-12-22, 로컬만·푸시 전 확인 대기)
+- 세 페이지 모두 /deals와 동일 구조: 오늘의 TOP1 큰 카드(`isTop1`), 6대 플랫폼 칩 탭(전체·쿠팡·토스·네이버·올리브영·G마켓·카카오 선물하기, `#platform=` 딥링크), 정렬(최신/인기/마감임박)·검색(번호·상품명)·1열/2열 토글·10개씩 더보기, `?admin=1` 복사 버튼
+- 카드: 큰 썸네일 16/10(`image|imageUrl|thumbnail|thumb`, 깨지면 이모지+플랫폼/태그 기본 카드로 자동 복귀), 플랫폼·강조 배지, 고른 이유(`reason`), 가격·확인일(`checkedAt`)·마감(`expiresAt` 자동 숨김) — app.js 공통 렌더라 deals와 같은 디자인
+- 대가성 문구: 세 페이지 모두 최상단 HTML 정적 텍스트에 6대 전부 고정(기존 축약형 "토스·네이버 등" 교체), 푸터 반복도 6대로 통일. models AI 고지·패키지 3종·문의 자리 유지
+- 데이터: `data/kpop.json`(postNo 201~)·`data/trot.json`(301~)·`data/models.json`(401~)에 `platforms[]`(6대+링크프라이스·무신사 planned)와 항목 필드(platform·postNo·reason·badge·createdAt·popularity·isTop1) 준비. 지금 항목은 placeholder 예시 3개씩, models만 얼굴 사진 연결됨
+- 뮤부장 데이터 오면 바로 꽂기: 양식 `tools/kpop-incoming.example.json`·`tools/trot-incoming.example.json`·`tools/models-incoming.example.json`
+  ```bash
+  python3 tools/apply_deals.py --check --room kpop
+  python3 tools/apply_deals.py incoming.json --room kpop --dry-run
+  python3 tools/apply_deals.py incoming.json --room kpop   # trot/models도 동일
+  ```
+  - 실제 링크 목적지는 `_redirects`의 방별 관리 블록(`# BEGIN kpop-real` 등, deals-real과 분리)에 들어가고 JSON에는 goSlug만 남음. 슬러그 없으면 `<room>-<platform>-<postNo>` 자동 생성
+  - 방별 규칙 경고: kpop/trot 방송·로고 항목 쿠팡 링크, models 가격 표기
+- 검증: 복사본에 실제형 데이터 적용→kpop-real 블록·실제 링크 1건·deals 16개 무손상 확인. 세 페이지·JSON 로컬 서버 200, 최상단 6대 문구·탭 7개 grep 확인
+- 확인 못 함: 실제 브라우저 클릭 렌더링, Cloudflare 배포 반영(푸시 전)
+- 남은 축약 문구: 홈 `/`·`/admin/`·`/go/` 최상단은 아직 "토스·네이버 등" 축약형 (이번 범위 밖, 다음에 통일 권장)

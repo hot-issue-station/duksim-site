@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""뮤부장 deals 실제 데이터를 data/deals.json + _redirects 에 바로 교체하는 도구.
+"""뮤부장 실제 데이터를 data/<room>.json + _redirects 에 바로 교체하는 도구. (room: deals|kpop|trot|models, 기본 deals)
 
 사용법:
   # 현재 상태 점검만 (placeholder exempt)
-  python3 tools/apply_deals.py --check
+  python3 tools/apply_deals.py --check [--room kpop|trot|models]
   # 들어온 데이터 미리보기 (파일 안 바꿈)
   python3 tools/apply_deals.py incoming.json --dry-run
   # 병합 적용 (id 또는 postNo 같은 항목은 갱신, 새 항목은 추가)
@@ -25,7 +25,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT_DEFAULT = Path(__file__).resolve().parent.parent
-BEGIN, END = "# BEGIN deals-real (apply_deals.py 관리)", "# END deals-real"
+def block_markers(room):
+    return (f"# BEGIN {room}-real (apply_deals.py 관리)", f"# END {room}-real")
+BEGIN, END = block_markers("deals")
 SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 def pick(d, keys):
@@ -39,7 +41,7 @@ def is_example(s):
     s = str(s or "")
     return bool(re.match(r"^(example[-_]|/go/example[-_])", s, re.I) or re.search(r"example\.(com|org|net)\b", s, re.I))
 
-def normalize(raw, platforms, errors, warnings):
+def normalize(raw, platforms, errors, warnings, room="deals"):
     item = dict(raw)
     label = f"postNo={item.get('postNo','?')} title={str(item.get('title',''))[:30]!r}"
     # 사진
@@ -70,7 +72,7 @@ def normalize(raw, platforms, errors, warnings):
     if dest and not slug:
         base = item.get("postNo") or item.get("id")
         if base:
-            slug = f"deals-{item.get('platform','item')}-{base}"
+            slug = f"{room}-{item.get('platform','item')}-{base}"
         else:
             errors.append(f"{label}: 실제 링크는 있는데 goSlug/postNo/id가 없어 슬러그를 만들 수 없음")
     if slug:
@@ -96,9 +98,13 @@ def normalize(raw, platforms, errors, warnings):
         errors.append(f"{label}: title 없음")
     plat = item.get("platform")
     if plat and platforms and plat not in platforms:
-        errors.append(f"{label}: platform '{plat}' 이(가) deals.json platforms에 없음 (있는 것: {', '.join(sorted(platforms))})")
+        errors.append(f"{label}: platform '{plat}' 이(가) {room}.json platforms에 없음 (있는 것: {', '.join(sorted(platforms))})")
     if plat and not item.get("platformLabel") and platforms.get(plat):
         item["platformLabel"] = platforms[plat]
+    if room in ("kpop","trot") and plat=="coupang" and re.search(r"방송|로고", str(item.get("tag",""))+str(item.get("description",""))):
+        warnings.append(f"{label}: 방송사 로고 관련 항목에는 쿠팡 링크 연결 금지 규칙 확인 필요")
+    if room=="models" and pick(item,["price","priceText","salePrice"])!="":
+        warnings.append(f"{label}: models 방 가격 표기 금지 규칙 확인 필요 (패키지 단가는 문의 안내)")
     for f in ["checkedAt", "expiresAt", "createdAt"]:
         if item.get(f):
             try:
@@ -106,7 +112,7 @@ def normalize(raw, platforms, errors, warnings):
             except ValueError:
                 errors.append(f"{label}: {f} 날짜 형식 오류: {item[f]}")
     if not item.get("id"):
-        item["id"] = f"deals-{plat or 'item'}-{item.get('postNo') or slug or 'new'}"
+        item["id"] = f"{room}-{plat or 'item'}-{item.get('postNo') or slug or 'new'}"
     return item, (slug, dest) if (slug and dest and not is_example(dest)) else None
 
 def load_items(path):
@@ -129,7 +135,8 @@ def check_duplicates(items, errors):
                 errors.append(f"중복 {field}={v}: {seen[v]} / {i.get('title','')[:30]}")
             seen[v] = str(i.get("title", ""))[:30]
 
-def update_redirects(root, pairs, dry):
+def update_redirects(root, pairs, dry, room="deals"):
+    BEGIN, END = block_markers(room)
     path = root / "_redirects"
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     block_lines = [BEGIN] + [f"/go/{s}  {u}  302" for s, u in sorted(pairs.items())] + [END]
@@ -152,9 +159,11 @@ def main():
     ap.add_argument("--replace-all", action="store_true")
     ap.add_argument("--check", action="store_true", help="현재 deals.json 점검만")
     ap.add_argument("--force", action="store_true", help="오류가 있어도 씀")
+    ap.add_argument("--room", default="deals", choices=["deals","kpop","trot","models"], help="대상 방 (기본 deals)")
     a = ap.parse_args()
     root = Path(a.root)
-    deals_path = root / "data" / "deals.json"
+    room = a.room
+    deals_path = root / "data" / f"{room}.json"
     data = json.loads(deals_path.read_text(encoding="utf-8"))
     platforms = {p["id"]: p.get("label", p["id"]) for p in data.get("platforms", []) if p.get("status") == "active"}
     errors, warnings = [], []
@@ -164,7 +173,8 @@ def main():
         dests = {}
         redir = root / "_redirects"
         if redir.exists():
-            m = re.search(re.escape(BEGIN) + r"(.*?)" + re.escape(END), redir.read_text(encoding="utf-8"), re.S)
+            B,E = block_markers(room)
+            m = re.search(re.escape(B) + r"(.*?)" + re.escape(E), redir.read_text(encoding="utf-8"), re.S)
             if m:
                 for line in m.group(1).splitlines():
                     parts = line.split()
@@ -176,10 +186,10 @@ def main():
             if i.get("goSlug") in dests:
                 i["goUrl"] = dests[i["goSlug"]]
             raw_items.append(i)
-        items = [normalize(i, platforms, errors, warnings)[0] for i in raw_items]
+        items = [normalize(i, platforms, errors, warnings, room)[0] for i in raw_items]
         check_duplicates(items, errors)
         live = sum(1 for i in items if not i.get("placeholder"))
-        print(f"현재 deals: 전체 {len(items)}개 / 실제 링크 {live}개 / placeholder {len(items)-live}개")
+        print(f"현재 {room}: 전체 {len(items)}개 / 실제 링크 {live}개 / placeholder {len(items)-live}개")
         print(f"사진 있는 항목 {sum(1 for i in items if i.get('imageUrl'))}개, 가격 있는 항목 {sum(1 for i in items if i.get('price') not in (None,''))}개")
         for w in warnings: print("주의:", w)
         for e in errors: print("오류:", e)
@@ -188,7 +198,7 @@ def main():
     incoming = load_items(a.incoming)
     pairs, normalized = {}, []
     for raw in incoming:
-        item, pair = normalize(raw, platforms, errors, warnings)
+        item, pair = normalize(raw, platforms, errors, warnings, room)
         normalized.append(item)
         if pair:
             if pair[0] in pairs and pairs[pair[0]] != pair[1]:
@@ -227,7 +237,8 @@ def main():
     existing = {}
     redir = root / "_redirects"
     if redir.exists():
-        m = re.search(re.escape(BEGIN) + r"(.*?)" + re.escape(END), redir.read_text(encoding="utf-8"), re.S)
+        B,E = block_markers(room)
+        m = re.search(re.escape(B) + r"(.*?)" + re.escape(E), redir.read_text(encoding="utf-8"), re.S)
         if m:
             for line in m.group(1).splitlines():
                 parts = line.split()
@@ -236,9 +247,9 @@ def main():
     existing.update(pairs)
     if a.replace_all:
         existing = pairs
-    n = update_redirects(root, existing, dry=False)
-    print(f"적용 완료: data/deals.json 항목 {len(items)}개, _redirects 실제 링크 {n}건")
-    print("다음: 로컬 서버로 /deals 확인 → 대표 확인 → duksim-site main 푸시")
+    n = update_redirects(root, existing, dry=False, room=room)
+    print(f"적용 완료: data/{room}.json 항목 {len(items)}개, _redirects 실제 링크 {n}건")
+    print(f"다음: 로컬 서버로 /{room}/ 확인 → 대표 확인 → duksim-site main 푸시")
     return 0
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@
 </head>
 <body>
 <!-- 대가성 문구: 최상단 고정. 위치·문구 변경 금지 (쿠팡 파트너스 반려 사유 대응) -->
-<div class="disclosure" role="note"><strong>대가성 안내</strong> · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 토스·네이버 등 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.</div>
+<div class="disclosure" role="note"><strong>대가성 안내</strong> · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 토스 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다. 네이버 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다. 올리브영 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다. G마켓 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다. 카카오 선물하기 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.</div>
 
 <header class="site-header">
   <div class="wrap">
@@ -30,15 +30,35 @@
     <h1>무대와 일상에서 본<br><em>그 아이템</em> 모아보기</h1>
     <p class="lead">착용템과 응원템, 앨범 소식을 정리해요. 확인한 정보만 적고, 멤버 사진이나 화보 이미지는 쓰지 않아요.</p>
   </section>
+  <section class="block top1-block" aria-labelledby="top1-title">
+    <div class="section-head"><div><h2 id="top1-title">오늘의 TOP1</h2><p>오늘 제일 먼저 보여드리는 K-POP 아이템이에요.</p></div></div>
+    <div data-top1><div class="status">불러오는 중…</div></div>
+  </section>
   <section class="block" aria-labelledby="list-title">
     <div class="section-head"><div><h2 id="list-title">아이템·소식 목록</h2><p>데이터는 <code>/data/kpop.json</code>에서 불러와요. 지금 항목은 예시(placeholder)예요.</p></div></div>
-    <div class="grid" data-json="/data/kpop.json"></div>
+        <div class="tabs platform-tabs" role="tablist" aria-label="제휴 플랫폼" data-platform-tabs>
+      <button type="button" role="tab" data-platform="all" aria-selected="true">전체</button>
+      <button type="button" role="tab" data-platform="coupang" aria-selected="false">쿠팡</button>
+      <button type="button" role="tab" data-platform="toss" aria-selected="false">토스</button>
+      <button type="button" role="tab" data-platform="naver" aria-selected="false">네이버</button>
+      <button type="button" role="tab" data-platform="oliveyoung" aria-selected="false">올리브영</button>
+      <button type="button" role="tab" data-platform="gmarket" aria-selected="false">G마켓</button>
+      <button type="button" role="tab" data-platform="kakao-gift" aria-selected="false">카카오 선물하기</button>
+    </div>
+    <div class="deals-controls" aria-label="목록 도구">
+      <label>정렬 <select data-sort><option value="latest">최신</option><option value="popular">인기</option><option value="deadline">마감임박</option></select></label>
+      <label class="search-box">검색 <input type="search" data-search placeholder="번호 또는 상품명" aria-label="번호 또는 상품명 검색"></label>
+      <div class="view-toggle" role="group" aria-label="보기 방식"><button type="button" data-view="1" aria-pressed="false">1열</button><button type="button" data-view="2" aria-pressed="true">2열</button></div>
+    </div>
+    <div class="grid deals-grid view-2" data-json="/data/kpop.json" data-platform-filter></div>
+    <div class="more-row"><button type="button" class="more-btn" data-more hidden>10개 더 보기</button></div>
+    <p class="admin-hint" data-admin-hint hidden>관리자 모드: 카드 아래 복사 버튼이 보여요. <a href="/admin/">/admin 열기</a></p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="disclosure-repeat">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    <div class="disclosure-repeat">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 토스·네이버·올리브영·G마켓·카카오 선물하기 제휴 링크를 통해 구매하시면 운영자가 수수료를 제공받습니다.</div>
     <p>덕심저장소 · duksim.com (1차 버전, 로컬 작업본 — 아직 공개 전이에요.)</p>
     <p>AI 모델 방의 인물은 모두 AI로 생성된 가상 인물입니다.</p>
   </div>
