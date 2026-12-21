@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-POP | 덕심저장소 duksim.com</title>
+<meta name="description" content="K-POP 착용템·응원템·앨범 소식">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<!-- 대가성 문구: 최상단 고정. 위치·문구 변경 금지 (쿠팡 파트너스 반려 사유 대응) -->
+<div class="disclosure" role="note"><strong>대가성 안내</strong> · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">덕심<span>저장소</span><small>duksim.com</small></a>
+    <nav class="main" aria-label="주 메뉴">
+      <a href="/">홈</a>
+      <a href="/deals/">생활·딜</a>
+      <a href="/kpop/" aria-current="page">K-POP</a>
+      <a href="/trot/">트롯</a>
+      <a href="/models/">AI 모델 방</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">K-POP</p>
+    <h1>무대와 일상에서 본<br><em>그 아이템</em> 모아보기</h1>
+    <p class="lead">착용템과 응원템, 앨범 소식을 정리해요. 확인한 정보만 적고, 멤버 사진이나 화보 이미지는 쓰지 않아요.</p>
+  </section>
+  <section class="block" aria-labelledby="list-title">
+    <div class="section-head"><div><h2 id="list-title">아이템·소식 목록</h2><p>데이터는 <code>/data/kpop.json</code>에서 불러와요. 지금 항목은 예시(placeholder)예요.</p></div></div>
+    <div class="grid" data-json="/data/kpop.json"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclosure-repeat">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    <p>덕심저장소 · duksim.com (1차 버전, 로컬 작업본 — 아직 공개 전이에요.)</p>
+    <p>AI 모델 방의 인물은 모두 AI로 생성된 가상 인물입니다.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

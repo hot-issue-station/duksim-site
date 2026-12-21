@@ -1,1 +1,103 @@
-# duksim-site
+# duksim.com — 코딩 1차 버전 (로컬 작업본)
+
+> 상태: **로컬 코드만 만든 1차 버전.** 배포·외부 공개·결제·가입·삭제 안 함.
+> 실제 제휴 링크 없음(전부 placeholder). 공개 전 대표 확인 필요.
+
+## 확정 명세 반영
+
+- 톤: 밝은 편집숍 (아이보리 배경, 오렌지 포인트, 카드형 목록)
+- 경로: `/` · `/deals/` · `/kpop/` · `/trot/` · `/models/` · `/go/*` 리다이렉트
+- 데이터 분리: `/data/deals.json` · `/data/kpop.json` · `/data/trot.json` · `/data/models.json`
+  - 페이지 HTML은 틀만 두고, 목록은 `assets/app.js`가 JSON을 읽어 카드로 렌더링
+- **대가성 문구 최상단 고정**: 모든 페이지에서 body 첫 요소 + `position: sticky; top: 0`
+  - 표준 문구: `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
+  - 배경: 쿠팡 파트너스 반려 사유가 "대가성 문구가 게시물 최상단/제목에 없음"이라,
+    문구를 제목 바로 아래가 아닌 **페이지 맨 위**에 고정함. 닫기 버튼 없음, 위치 변경 금지.
+  - 푸터에도 같은 문구를 한 번 더 반복 표기함.
+
+## 파일 구조
+
+```
+2026-12-22-duksim-com/
+├── index.html            # 홈 (방 안내 + deals/kpop 미리보기)
+├── deals/index.html      # 생활·딜 방
+├── kpop/index.html       # K-POP 방
+├── trot/index.html       # 트롯 방
+├── models/index.html     # AI 모델 방 (하린·유나·서아 + AI 고지)
+├── go/index.html         # /go placeholder 안내 페이지 (noindex)
+├── _redirects            # /go/* 리다이렉트 예시 (Netlify 형식, 전부 placeholder)
+├── data/
+│   ├── deals.json
+│   ├── kpop.json
+│   ├── trot.json
+│   └── models.json       # models 프로필 + items 목록 + aiNotice
+├── assets/
+│   ├── style.css
+│   └── app.js            # JSON 로드 → 카드 렌더링, placeholder 클릭 차단
+└── README.md
+```
+
+## 데이터 형식 (data/*.json)
+
+```json
+{
+  "room": "deals",
+  "updatedAt": "2026-12-22",
+  "note": "운영 메모",
+  "items": [
+    {
+      "id": "deals-sample-01",
+      "tag": "생활",
+      "emoji": "🧺",
+      "thumbTone": "mint",
+      "title": "카드 제목",
+      "description": "짧은 소개",
+      "ctaLabel": "모음 보기",
+      "goSlug": "example-deals-01",
+      "placeholder": true
+    }
+  ]
+}
+```
+
+- `goSlug`가 있으면 카드 링크는 `/go/<goSlug>`가 되고, 실제 목적지는 `_redirects`에서 정함
+- `placeholder: true`인 항목은 "링크 준비 중"으로 표시되고 클릭이 차단됨
+- `models.json`은 추가로 `models`(하린·유나·서아 프로필)와 `aiNotice`를 가짐
+
+## 금지 규칙 (이 코드베이스 공통)
+
+- 가격·할인율 숫자 표기 금지 (JSON 필드 자체를 만들지 않음)
+- 과장 효능·의학적 표현·가상 전문가 추천 금지
+- AI 모델 방: `AI로 생성된 가상 인물입니다` 고지를 상단 배너와 하단에 고정
+- 멤버 사진·화보 이미지, 방송사 로고 이미지 사용 금지 (썸네일은 이모지 placeholder)
+- 방송사 로고 영상 관련 항목에는 쿠팡 링크 연결 금지
+- 실제 제휴 링크는 대표 확인 후에만 `_redirects`에 넣고 `placeholder`를 해제
+
+## 로컬 실행
+
+JSON을 `fetch`로 읽기 때문에 파일을 직접 열면(`file://`) 목록이 안 뜬다. 정적 서버로 실행:
+
+```bash
+cd ~/workspace/proactivity/2026-12-22-duksim-com
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000/ 열기
+```
+
+주의: 로컬 서버에서는 `_redirects`가 적용되지 않아 `/go/<slug>`가 404가 될 수 있다.
+placeholder 항목은 클릭이 차단되므로 정상 동작 범위다. `_redirects`는 배포 플랫폼(Netlify 등)에서만 동작한다.
+
+## 검증 방법
+
+```bash
+# JSON 유효성
+for f in data/*.json; do python3 -m json.tool "$f" > /dev/null && echo "OK $f"; done
+
+# 대가성 문구가 모든 HTML 최상단에 있는지
+grep -l "이 포스팅은 쿠팡 파트너스 활동의 일환으로" index.html deals/index.html kpop/index.html trot/index.html models/index.html go/index.html
+```
+
+## 다음 단계 (대표 결정 대기)
+
+1. 실제 상품·항목 확정 → `data/*.json` 예시 교체
+2. 실제 제휴 링크 발급 → `_redirects` placeholder 교체 + `placeholder` 해제
+3. 배포처 결정 후 공개 (이 작업본 자체는 배포하지 않음)

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>덕심저장소 duksim.com — 좋아하는 것들을 모아 두는 편집숍</title>
+<meta name="description" content="K-POP 착용템, 트롯 무대템, 생활 아이템을 방별로 모아 두는 밝은 편집숍.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<!-- 대가성 문구: 최상단 고정. 위치·문구 변경 금지 (쿠팡 파트너스 반려 사유 대응) -->
+<div class="disclosure" role="note"><strong>대가성 안내</strong> · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">덕심<span>저장소</span><small>duksim.com</small></a>
+    <nav class="main" aria-label="주 메뉴">
+      <a href="/" aria-current="page">홈</a>
+      <a href="/deals/">생활·딜</a>
+      <a href="/kpop/">K-POP</a>
+      <a href="/trot/">트롯</a>
+      <a href="/models/">AI 모델 방</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Editorial Shop</p>
+    <h1>좋아하는 것들을<br><em>방별로 모아</em> 두는 곳</h1>
+    <p class="lead">무대에서 본 아이템, 매일 쓰는 생활용품, 가상 크리에이터가 소개하는 것들까지. 덕심저장소가 고른 이유와 함께 정리해요.</p>
+  </section>
+
+  <section class="block" aria-labelledby="rooms-title">
+    <div class="section-head">
+      <div><h2 id="rooms-title">방 둘러보기</h2><p>관심 있는 방부터 천천히 보세요.</p></div>
+    </div>
+    <div class="rooms">
+      <a class="room" href="/deals/"><div class="icon">🧺</div><h3>생활·딜</h3><p>생활용품·간식·선물 모음</p></a>
+      <a class="room" href="/kpop/"><div class="icon">🎀</div><h3>K-POP</h3><p>착용템·응원템·앨범 소식</p></a>
+      <a class="room" href="/trot/"><div class="icon">🎤</div><h3>트롯</h3><p>무대템·응원 준비물·일정</p></a>
+      <a class="room" href="/models/"><div class="icon">✨</div><h3>AI 모델 방</h3><p>하린·유나·서아의 소개</p></a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="deals-title">
+    <div class="section-head">
+      <div><h2 id="deals-title">생활·딜 미리보기</h2><p>데이터는 <code>/data/deals.json</code>에서 불러와요.</p></div>
+      <a class="more-link" href="/deals/">전체 보기</a>
+    </div>
+    <div class="grid" data-json="/data/deals.json" data-limit="3"></div>
+  </section>
+
+  <section class="block" aria-labelledby="kpop-title">
+    <div class="section-head">
+      <div><h2 id="kpop-title">K-POP 미리보기</h2><p>데이터는 <code>/data/kpop.json</code>에서 불러와요.</p></div>
+      <a class="more-link" href="/kpop/">전체 보기</a>
+    </div>
+    <div class="grid" data-json="/data/kpop.json" data-limit="3"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclosure-repeat">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    <p>덕심저장소 · duksim.com (1차 버전, 로컬 작업본 — 아직 공개 전이에요.)</p>
+    <p>AI 모델 방의 인물은 모두 AI로 생성된 가상 인물입니다.</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

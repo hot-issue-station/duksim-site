@@ -1,0 +1,24 @@
+# duksim.com — /go/* 리다이렉트 (Netlify 형식, 1차 버전 예시)
+# 규칙:
+#  - 실제 제휴 링크는 아직 넣지 않는다. 아래는 전부 placeholder다.
+#  - 실제 링크 연결 시: slug는 data/*.json의 goSlug와 1:1로 맞추고,
+#    목적지 URL을 실제 제휴 링크로 교체한 뒤 대표 확인을 받고 공개한다.
+#  - 형식 예시(주석): /go/<slug>  https://<실제-제휴-링크>  302
+#  - 방송사 로고 영상 관련 항목에는 쿠팡 링크를 연결하지 않는다.
+
+# --- placeholder (공개 전 교체 필수) ---
+/go/example-deals-01          /go/  302
+/go/example-deals-02          /go/  302
+/go/example-deals-03          /go/  302
+/go/example-kpop-01           /go/  302
+/go/example-kpop-02           /go/  302
+/go/example-kpop-03           /go/  302
+/go/example-trot-01           /go/  302
+/go/example-trot-02           /go/  302
+/go/example-trot-03           /go/  302
+/go/example-models-harin-01   /go/  302
+/go/example-models-yuna-01    /go/  302
+/go/example-models-seoa-01    /go/  302
+
+# 정의되지 않은 /go/* 는 안내 페이지로
+/go/*                         /go/  302
