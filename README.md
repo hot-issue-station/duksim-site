@@ -101,3 +101,9 @@ grep -l "이 포스팅은 쿠팡 파트너스 활동의 일환으로" index.html
 1. 실제 상품·항목 확정 → `data/*.json` 예시 교체
 2. 실제 제휴 링크 발급 → `_redirects` placeholder 교체 + `placeholder` 해제
 3. 배포처 결정 후 공개 (이 작업본 자체는 배포하지 않음)
+
+## /deals 플랫폼 탭 (6대 제휴, 2026-12-22 추가)
+- 탭: 전체 · 쿠팡 · 토스 · 네이버 · 올리브영 · G마켓 · 카카오 선물하기 (정적 HTML 버튼, JS 필터, `#platform=<id>` 딥링크)
+- 대가성 문구: 6곳 모두 `deals/index.html` 최상단 정적 텍스트에 고정 (JS 렌더 아님)
+- 데이터: `data/deals.json`의 `platforms[]`(id/label/disclosure/status)와 `items[].platform`으로 구분, 카드에 플랫폼 배지 표시
+- 확장(링크프라이스·무신사): deals.json platforms에 이미 `status:"planned"`로 자리 있음 → 탭 버튼 1개 추가 + status를 active로 바꾸고 최상단 문구에 한 줄 추가하면 끝

@@ -93,3 +93,11 @@ footer .disclosure-repeat{background:var(--accent-soft);border-radius:12px;paddi
   .hero{padding:36px 0 24px}
   .disclosure{font-size:12px;text-align:left}
 }
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs a{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700}.card{box-shadow:0 8px 24px rgba(28,26,23,.05)}.hero{background:linear-gradient(135deg,#fff6d6,#fff1e8);border-radius:28px;padding:48px 32px;margin-top:24px}
+
+/* 플랫폼 탭 (/deals 6대 제휴) */
+.platform-tabs button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--muted)}
+.platform-tabs button:hover{background:var(--accent-soft);color:var(--ink)}
+.platform-tabs button.is-active,.platform-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.platform-tag{background:var(--ink);color:#fff}

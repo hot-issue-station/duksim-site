@@ -19,6 +19,7 @@
       '<article class="card">' +
         '<div class="' + thumbClass + '" aria-hidden="true">' + esc(item.emoji || "🛍️") + "</div>" +
         '<div class="body">' +
+          (item.platformLabel ? '<span class="tag platform-tag">' + esc(item.platformLabel) + "</span>" : "") +
           (item.tag ? '<span class="tag">' + esc(item.tag) + "</span>" : "") +
           "<h3>" + esc(item.title) + "</h3>" +
           "<p>" + esc(item.description) + "</p>" +
@@ -51,7 +52,31 @@
       .then(function (data) {
         var items = Array.isArray(data) ? data : data.items || [];
         if (limit > 0) items = items.slice(0, limit);
-        renderInto(el, items);
+        /* 플랫폼 탭 필터 (/deals): 정적 탭 버튼 + items.platform 기준.
+           링크프라이스·무신사 등 새 플랫폼은 탭 버튼과 JSON 항목만 추가하면 동작 */
+        var tabBox = document.querySelector("[data-platform-tabs]");
+        if (tabBox && el.hasAttribute("data-platform-filter")) {
+          var apply = function (platform) {
+            tabBox.querySelectorAll("[data-platform]").forEach(function (b) {
+              var on = b.getAttribute("data-platform") === platform;
+              b.setAttribute("aria-selected", on ? "true" : "false");
+              b.classList.toggle("is-active", on);
+            });
+            renderInto(el, platform === "all" ? items : items.filter(function (i) { return i.platform === platform; }));
+          };
+          tabBox.addEventListener("click", function (e) {
+            var b = e.target.closest && e.target.closest("[data-platform]");
+            if (!b) return;
+            var p = b.getAttribute("data-platform");
+            try { history.replaceState(null, "", p === "all" ? location.pathname : "#platform=" + encodeURIComponent(p)); } catch (err) {}
+            apply(p);
+          });
+          var m = /#platform=([\w-]+)/.exec(location.hash || "");
+          var initial = m && tabBox.querySelector('[data-platform="' + m[1] + '"]') ? m[1] : "all";
+          apply(initial);
+        } else {
+          renderInto(el, items);
+        }
       })
       .catch(function (err) {
         el.innerHTML =
