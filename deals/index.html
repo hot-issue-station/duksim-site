@@ -30,6 +30,10 @@
     <h1>매일 쓰는 것들,<br><em>고른 이유</em>와 함께</h1>
     <p class="lead">생활용품부터 간식, 선물까지. 왜 골랐는지 짧게 적어 두고, 실제 링크는 준비가 끝나면 연결해요.</p>
   </section>
+  <section class="block top1-block" aria-labelledby="top1-title">
+    <div class="section-head"><div><h2 id="top1-title">오늘의 TOP1</h2><p>오늘 제일 먼저 보여드리는 한 가지예요.</p></div></div>
+    <div data-top1><div class="status">불러오는 중…</div></div>
+  </section>
   <section class="block" aria-labelledby="list-title">
     <div class="section-head"><div><h2 id="list-title">모음 목록</h2><p>플랫폼을 골라 보세요. 데이터는 <code>/data/deals.json</code>에서 불러와요. 지금 항목은 예시(placeholder)예요.</p></div></div>
     <!-- 플랫폼 탭: 정적 HTML (크롤러·JS 없이도 6대 플랫폼 확인 가능).
@@ -43,7 +47,15 @@
       <button type="button" role="tab" data-platform="gmarket" aria-selected="false">G마켓</button>
       <button type="button" role="tab" data-platform="kakao-gift" aria-selected="false">카카오 선물하기</button>
     </div>
-    <div class="grid" data-json="/data/deals.json" data-platform-filter></div>
+    <div class="deals-controls" aria-label="목록 도구">
+      <label>정렬 <select data-sort><option value="latest">최신</option><option value="popular">인기</option><option value="deadline">마감임박</option></select></label>
+      <label class="search-box">검색 <input type="search" data-search placeholder="번호 또는 상품명" aria-label="번호 또는 상품명 검색"></label>
+      <div class="view-toggle" role="group" aria-label="보기 방식"><button type="button" data-view="1" aria-pressed="false">1열</button><button type="button" data-view="2" aria-pressed="true">2열</button></div>
+    </div>
+    <div class="grid deals-grid view-2" data-json="/data/deals.json" data-platform-filter></div>
+    <div class="more-row"><button type="button" class="more-btn" data-more hidden>10개 더 보기</button></div>
+    <section class="unit-box" aria-labelledby="unit-title"><h3 id="unit-title">단위 가격 비교</h3><div data-unit-table><p class="muted">단위 가격이 있는 항목만 여기에 보여요.</p></div></section>
+    <p class="admin-hint" data-admin-hint hidden>관리자 모드: 카드 아래 복사 버튼이 보여요. <a href="/admin/">/admin 열기</a></p>
   </section>
 </main>
 

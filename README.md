@@ -107,3 +107,11 @@ grep -l "이 포스팅은 쿠팡 파트너스 활동의 일환으로" index.html
 - 대가성 문구: 6곳 모두 `deals/index.html` 최상단 정적 텍스트에 고정 (JS 렌더 아님)
 - 데이터: `data/deals.json`의 `platforms[]`(id/label/disclosure/status)와 `items[].platform`으로 구분, 카드에 플랫폼 배지 표시
 - 확장(링크프라이스·무신사): deals.json platforms에 이미 `status:"planned"`로 자리 있음 → 탭 버튼 1개 추가 + status를 active로 바꾸고 최상단 문구에 한 줄 추가하면 끝
+
+## /deals 2차 업그레이드 (2026-12-22, 로컬만·푸시 전 확인 대기)
+- 상단: 오늘의 TOP1 큰 카드(`isTop1:true`, 없으면 첫 항목), CTA 48px
+- 도구: 플랫폼 칩 필터(6대) + 정렬(최신/인기/마감임박) + 검색(번호=postNo·상품명) + 1열/2열 토글
+- 카드: 큰 썸네일(`imageUrl` 있으면 사진, 없으면 이모지), 플랫폼·강조 배지(`badge`: 인기/한정/단위최저), 고른 이유(`reason`), 가격 확인일(`checkedAt`), 마감(`expiresAt` 지나면 자동 숨김)
+- 목록 10개씩 더보기, 단위 가격 비교표(`unitPrice` 있는 항목만)
+- 관리자: `/admin/`(noindex) 또는 `/deals/?admin=1`에서만 대가성 문구 포함 스레드/인스타 글 1클릭 복사 버튼 표시
+- 보존: 최상단 6대 대가성 문구 HTML 정적 고정, `/data/deals.json` 분리, `/go/*` 영문 슬러그 유지. 실제 링크·사진은 placeholder

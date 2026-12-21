@@ -101,3 +101,37 @@ footer .disclosure-repeat{background:var(--accent-soft);border-radius:12px;paddi
 .platform-tabs button:hover{background:var(--accent-soft);color:var(--ink)}
 .platform-tabs button.is-active,.platform-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .platform-tag{background:var(--ink);color:#fff}
+
+/* /deals 2차 업그레이드 */
+.top1-card{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(28,26,23,.08)}
+.top1-thumb{min-height:300px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:96px}
+.top1-thumb.mint{background:var(--mint)} .top1-thumb.sun{background:#fff6d6}
+.top1-thumb img,.card .thumb img{width:100%;height:100%;object-fit:cover}
+.top1-card .body{padding:28px;display:flex;flex-direction:column;gap:10px}
+.top1-card h3{margin:0;font-size:30px;line-height:1.25;letter-spacing:-.03em}
+.reason{color:var(--ink)!important;font-weight:700}.reason.big{font-size:18px}
+.meta-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.post-no{font-size:12px;font-weight:900;color:var(--muted)}
+.badge-tag{background:var(--yellow);color:var(--ink)}
+.date-row{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#a39a8a!important}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff!important;align-self:flex-start}
+.cta-48{min-height:48px;padding:12px 24px;font-size:16px}
+.deals-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}
+.deals-controls label{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.deals-controls select,.deals-controls input{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.search-box{flex:1;min-width:220px}.search-box input{flex:1}
+.view-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.view-toggle button{font:inherit;font-weight:700;padding:10px 16px;border:0;background:#fff;cursor:pointer;color:var(--muted)}
+.view-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.deals-grid.view-1{grid-template-columns:1fr}
+.deals-grid.view-2{grid-template-columns:repeat(2,1fr)}
+.deal-card .thumb{aspect-ratio:16/10;font-size:64px}
+.more-row{text-align:center;margin:22px 0}
+.more-btn{font:inherit;font-weight:800;padding:14px 28px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.unit-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:24px 0}
+.unit-table{width:100%;border-collapse:collapse;font-size:14px}
+.unit-table th,.unit-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.muted{color:var(--muted)} .admin-hint{font-size:13px;color:var(--muted)}
+.copy-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.copy-row button{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px dashed var(--accent);background:var(--accent-soft);cursor:pointer}
+@media(max-width:760px){.top1-card{grid-template-columns:1fr}.top1-thumb{min-height:220px}.deals-grid.view-2{grid-template-columns:1fr}}
