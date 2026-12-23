@@ -21,12 +21,12 @@
 
 # 정의되지 않은 /go/* 는 안내 페이지로
 # BEGIN deals-real (apply_deals.py 관리)
-/go/coupang-01  https://link.coupang.com/a/iYYWe4f4bk  302
-/go/coupang-02  https://link.coupang.com/a/iZde03Fve8  302
-/go/coupang-03  https://link.coupang.com/a/iOrSP2b6MS  302
-/go/coupang-04  https://link.coupang.com/a/iOrRvyzRmu  302
-/go/coupang-05  https://link.coupang.com/a/iOrRyv64Q0  302
-/go/coupang-06  https://link.coupang.com/a/iOrRBLuuT6  302
+/go/coupang-01  /deals/  302
+/go/coupang-02  /deals/  302
+/go/coupang-03  /deals/  302
+/go/coupang-04  /deals/  302
+/go/coupang-05  /deals/  302
+/go/coupang-06  /deals/  302
 /go/naver-01  https://naver.me/5xgvdW15  302
 /go/naver-02  https://naver.me/xHEvYXyW  302
 /go/naver-03  https://naver.me/Fns7pzTR  302
