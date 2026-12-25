@@ -203,7 +203,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.c){cat=d.c;lim=16;openAll=-1;drawList()}else if(b.id==='moreb'){lim+=16;drawList()}});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')(t.closest('.ph')?t.replaceWith('사진 준비 중'):t.remove())},true);
 packs();
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const h=location.hash.slice(5);if(location.hash.startsWith('#app-')&&PACKS[h]&&!G.length)usePack(h);drawMy();home();if(!G.length)guide(1);study(location.hash==='#app-study'?hint||{pack:'study'}:hint)}).catch(()=>{$('myhint').textContent='가격을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'});
+/* 토스 특가: K랭킹마스터 상품관에 올라간 가장 최근 날짜의 목록을 그대로 읽는다 */
+const TB='https://ranking.duksim.com/';
+const toss=async()=>{const now=Date.now()+324e5;const get=async k=>{const t=new Date(now-k*864e5).toISOString().slice(0,10);try{const r=await fetch(TB+'data/toss'+t.slice(5,7)+t.slice(8,10)+'.json',{signal:AbortSignal.timeout(6000)});const j=r.ok?await r.json():null;return Array.isArray(j)&&j.length?j.filter(x=>x&&x.name&&+x.price>0&&/^https:\/\/toss\.shopping\//.test(x.link)&&!x.soldout&&!x['품절']).map((x,n)=>({n:String(x.name),img:x.photo?TB+String(x.photo).replace(/^\//,''):'',c:'오늘 특가',o:[{s:'토스',p:+x.price,l:x.link,d:''}],t,k:'one',i:5000+n})):null}catch{return null}};
+ return (await Promise.all([0,1,2,3,4,5,6].map(get))).find(x=>x&&x.length)||[]};
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{D=d.concat(await toss());const h=location.hash.slice(5);if(location.hash.startsWith('#app-')&&PACKS[h]&&!G.length)usePack(h);drawMy();home();if(!G.length)guide(1);study(location.hash==='#app-study'?hint||{pack:'study'}:hint)}).catch(()=>{$('myhint').textContent='가격을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'});
 if(window.claude?.use)claude.use('embed').then(em=>{if(!em)return;const got=v=>{if(v&&D.length)study(v);else hint=v};em.fit?.(true);const v=em.input?.();if(v)got(v);em.onInput?.(got)}).catch(()=>{});
 if(window.claude?.use)(async()=>{try{db=await claude.use('db');if(!db)return;db.collection('requests').onSnapshot(s=>{req={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.q==='string')req[v.q]=1});if(D.length)drawMy()},()=>{});db.collection('picks').onSnapshot(s=>{cnt={};s.docs.forEach(x=>{const v=x.data();(Array.isArray(v?.i)?[...new Set(v.i)]:[]).forEach(q=>{if(typeof q==='string')cnt[q]=(cnt[q]||0)+1})});if(D.length)home()},()=>{});if(D.length)drawMy()}catch{}})();
 }
