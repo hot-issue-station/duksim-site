@@ -117,14 +117,18 @@ section{padding-block:22px 10px}h2{font-size:19px;line-height:1.3;margin:0}.hint
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원',day=t=>{const a=String(t).split('-');return +a[1]+'월 '+ +a[2]+'일'};
 const PACKS={home:['살림',['화장지','물티슈','세제','섬유유연제','핫팩','라면','행주','귤','쌀']],salon:['미용실',['샴푸','트리트먼트','고데기','드라이','두피','핸드크림','물티슈','커피']],teacher:['학원·과외 선생님',['분필','보드마커','채점펜','A4용지','프린터 토너','수업 타이머','레이저 포인터','스테이플러','쎈','RPM','커피','물티슈']],jinhak:['학부모·학생',['쎈','개념원리','최상위','최고수준','EBS','다이어리','RPM']],pet:['반려동물',['배변패드','고양이 모래','강아지 간식','사료','강아지 샴푸','고양이 간식']],gift:['선물',['핸드크림','향수','케이크','딸기','쿠키','초콜릿','트리']]};
-const NOT={'샴푸':/강아지|고양이|반려/,'트리트먼트':/강아지/,'딸기':/쿵|향|맛|잼|우유/,'드라이':/바디|드라이버|플라워|건망고|드라이에이징|세탁/,'라면':/그릇|냄비/,'쎈':/하우쎈스|포쎈|더쎈|라이트쎈/,'트리':/트리트|뉴트리|스트리|엔트리/,'두피':/샤워/,'쿠키':/쿠키앤|쉐이크/,'세제':/강아지/,'향수':/강아지|섬유/,'노트':/키트|답례|노트북/,'지우개':/칠판|화이트보드/,'샤프':/분필/};
+const NOT={'샴푸':/강아지|고양이|반려/,'트리트먼트':/강아지/,'딸기':/쿵|향|맛|잼|우유/,'드라이':/바디|드라이버|플라워|건망고|드라이에이징|세탁/,'라면':/그릇|냄비/,'쎈':/하우쎈스|포쎈|더쎈|라이트쎈/,'트리':/트리트|뉴트리|스트리|엔트리/,'두피':/샤워/,'쿠키':/쿠키앤|쉐이크/,'커피':/커피맛|커피향|캔디|메이커|머신|그라인더|헤어|드립백 ?거치/,'쌀':/약과|떡|과자|쌀통|쿠키|조청/,'김치':/사발면|볶음밥|김치통/,'여행':/손난로/,'세제':/강아지/,'향수':/강아지|섬유/,'노트':/키트|답례|노트북/,'지우개':/칠판|화이트보드/,'샤프':/분필/};
 const SC={'쿠팡':1,'G마켓':2,'토스':3,'카카오 선물하기':4,'네이버':5,'올리브영':6,'이마트몰':7,'옥션':8},SN={'카카오 선물하기':'카카오'};
 const KEY='duksim.compare.v2';let D=[],G=[],g=0,my=[],cat='가격 비교',lim=16,opened='',openAll=-1,req={},db=null;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v?.G)){G=v.G.filter(x=>x&&typeof x.n==='string'&&Array.isArray(x.i)).map(x=>({n:x.n,i:x.i.filter(y=>typeof y==='string').slice(0,30)})).slice(0,12);g=Math.min(Math.max(+v.g||0,0),Math.max(G.length-1,0));my=G[g]?.i||[]}}catch{}
 const save=()=>{if(G[g])G[g].i=my;try{localStorage.setItem(KEY,JSON.stringify({G,g}))}catch{}};
 const nz=s=>s.toLowerCase().replace(/\s+/g,'');
 const priced=p=>p.o.filter(o=>o.p),low=p=>Math.min(...priced(p).map(o=>o.p));
-const find=q=>{const t=q.trim().toLowerCase().split(/\s+/).map(nz).filter(Boolean);if(!t.length)return[];const no=NOT[q.trim()];return D.filter(p=>{const n=nz(p.n+' '+(p.x||''));return t.every(x=>n.includes(x))&&!(no&&no.test(p.n))}).sort((a,b)=>low(a)-low(b))};
+/* 문제집 이름은 교재 안에서만 찾는다. 토스 특가에 이름만 비슷한 상품이 들어와도 섞이지 않는다 */
+const BOOK=/^(쎈|라이트쎈|베이직쎈|rpm|개념원리|최상위|최고수준|ebs|일품|수력충전|수능|기출|수학|문제집|교재|참고서|초등수학|중등수학|고등수학)/i;
+/* 품목 이름이 상품 이름에 그대로 안 적히는 것들 */
+const ALSO={'트리':/크리스마스 ?트리|트리 ?(풀)?세트|미니 ?트리|벽트리/,'여행':/여행|보조배터리|캐리어|목베개|압축 ?파우치|양우산|우산/,'커피':/커피|아메리카노|카페라떼|콜드브루/,'문제집':/./,'교재':/./,'참고서':/./};
+const find=q=>{const k=q.trim(),t=k.toLowerCase().split(/\s+/).map(nz).filter(Boolean);if(!t.length)return[];const no=NOT[k],al=ALSO[k],bk=BOOK.test(k);return D.filter(p=>{if(bk&&p.c!=='교재·문제집')return false;const m=p.n.replace(/[\[(][^\])]*증정[^\])]*[\])]/g,' '),n=nz(m+' '+(p.x||''));return(al?al.test(m):t.every(x=>n.includes(x)))&&!(no&&no.test(p.n))}).sort((a,b)=>low(a)-low(b))};
 const top=p=>p.k==='diff'?priced(p).slice().sort((a,b)=>a.p-b.p)[0]:priced(p)[0];
 const link=l=>/^https:\/\//.test(l)?E(l):'#',tag=s=>`<span class="s s${SC[s]||0}">${E(SN[s]||s)}</span>`;
 const ph=p=>`<span class="ph">${p.img?`<img src="${E(p.img)}" alt="" loading="lazy">`:'사진 준비 중'}</span>`;
