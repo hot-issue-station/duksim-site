@@ -287,3 +287,8 @@
 # END deals-real
 
 /go/*                         /go/  302
+
+# 서치딜: 주소를 searchdeal.duksim.com 으로 통일 (2026-12-27)
+/lowest/   https://searchdeal.duksim.com/  301
+/lowest    https://searchdeal.duksim.com/  301
+/lowest/*  https://searchdeal.duksim.com/:splat  301
